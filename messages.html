@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="messages.css">
   <link rel="stylesheet" href="assets/contact.css">
   <link rel="stylesheet" href="assets/wall.css">
+  <link rel="stylesheet" href="assets/intake.css">
   <link rel="stylesheet" href="assets/motion.css">
   <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script>
@@ -83,6 +84,7 @@
         </form>
 
         <p class="form-msg" id="authMsg" role="status"></p>
+        <p class="auth-alt">没有账号？<a href="request.html">免注册提交需求 →</a></p>
       </div>
     </section>
 
@@ -126,7 +128,7 @@
             </div>
             <label class="field">
               <span>游戏账号 <span class="req">*</span></span>
-              <input type="text" name="game_account" maxlength="80" placeholder="登录用的账号 / 手机号 / UID" required>
+              <input type="text" name="game_account" maxlength="80" placeholder="登录用的账号 / UID" required>
             </label>
             <label class="field">
               <span>代肝需求 / 目标</span>
@@ -215,6 +217,17 @@
         </div>
       </div>
 
+      <div class="panel intake-admin-panel">
+        <div class="list-head">
+          <h2>免注册待认领</h2>
+          <span class="count" id="intakeAdminCount">0 条</span>
+        </div>
+        <p class="panel-sub">首页免注册表单提交的需求；先通过联系方式找到老板确认，再决定是否转正式单。联系方式只有你能看到。</p>
+        <div class="intake-admin-list" id="intakeAdminList">
+          <p class="empty">加载中…</p>
+        </div>
+      </div>
+
       <div class="admin-bar">
         <div class="filters" id="filters">
           <button class="filter is-active" type="button" data-filter="all">全部 <span id="countAll">0</span></button>
@@ -237,7 +250,7 @@
       <div class="panel owner-help">
         <div>
           <b>老板账号由你创建后发放</b>
-          <p>在 Supabase 后台打开「Authentication → Users → Add user」，填老板邮箱和密码并勾选 Auto Confirm，然后把邮箱+密码发给老板。老板打开本页登录即可提交需求。接受或完成需求后，可以在卡片里上传完成截图，老板刷新即可看到。</p>
+          <p>在 Supabase 后台打开「Authentication → Users → Add user」，填老板邮箱和密码并勾选 Auto Confirm，然后把邮箱+密码发给老板。老板打开本页登录即可提交需求。现在也可以让老板从首页「免注册提交需求」直接留需求，后台会显示在「免注册待认领」里。接受或完成需求后，可以在卡片里上传完成截图，老板刷新即可看到。</p>
         </div>
         <a class="btn btn-ghost btn-sm" href="https://supabase.com/dashboard/project/hxxqacdeioshtvzhgroj/auth/users" target="_blank" rel="noreferrer">打开用户管理 →</a>
       </div>
@@ -279,7 +292,7 @@
       <div class="contact-copy">
         <p class="contact-eyebrow">CONTACT · 联系店主</p>
         <h2>下单 / 付款 / 售后</h2>
-        <p class="contact-lead">加微信、进 QQ 群或直接打电话都行；付款请展开右侧收款码，阅读并同意说明后扫码，付完把截图发给店主。</p>
+        <p class="contact-lead">加微信、进 QQ 群都行；付款请展开右侧收款码，阅读并同意说明后扫码，付完把截图发给店主。</p>
         <div class="contact-rows">
           <div class="contact-row">
             <span class="contact-label">微信号</span>
@@ -291,18 +304,8 @@
             <b class="contact-value">617705395</b>
             <button class="contact-copy-btn" type="button" data-copy="617705395" aria-label="复制 QQ 群号 617705395">复制</button>
           </div>
-          <div class="contact-row">
-            <span class="contact-label">电话 1</span>
-            <a class="contact-value" href="tel:18974864596">18974864596</a>
-            <button class="contact-copy-btn" type="button" data-copy="18974864596" aria-label="复制电话 18974864596">复制</button>
-          </div>
-          <div class="contact-row">
-            <span class="contact-label">电话 2</span>
-            <a class="contact-value" href="tel:18570157160">18570157160</a>
-            <button class="contact-copy-btn" type="button" data-copy="18570157160" aria-label="复制电话 18570157160">复制</button>
-          </div>
         </div>
-        <p class="contact-note">加微信请备注「代肝」；QQ 群搜群号加入；电话如未接通，发短信或加微信留言。<span class="contact-legal"><a href="terms.html">付款与服务说明</a> · <a href="privacy.html">隐私政策</a></span></p>
+        <p class="contact-note">加微信请备注「代肝」；QQ 群搜群号加入；如果没回复，在微信或 QQ 群留言。<span class="contact-legal"><a href="terms.html">付款与服务说明</a> · <a href="privacy.html">隐私政策</a></span></p>
       </div>
       <div class="pay-card">
         <details class="pay-details">

@@ -498,8 +498,8 @@
       return;
     }
 
-    /* 若 assets 下放了 avatar.jpg / avatar.png，则自动使用 */
-    const candidates = ['assets/avatar.jpg', 'assets/avatar.png'];
+    /* 若 assets 下放了 avatar.webp / avatar.jpg / avatar.png，则自动使用 */
+    const candidates = ['assets/avatar.webp', 'assets/avatar.jpg', 'assets/avatar.png'];
     let index = 0;
 
     const tryNext = () => {

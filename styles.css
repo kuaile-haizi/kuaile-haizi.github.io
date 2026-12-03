@@ -1021,6 +1021,115 @@ body {
   opacity: 0.92;
 }
 
+/* ============ 常见问题 ============ */
+
+.faq-section {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 18px;
+}
+
+.faq-inner {
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(255, 209, 102, 0.05), transparent 50%),
+    rgba(22, 13, 38, 0.72);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.faq-eyebrow {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+
+.faq-inner h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.faq-item {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(8, 4, 16, 0.35);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 12px 34px 12px 14px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 13px;
+  top: 11px;
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.faq-item[open] summary::after { content: "−"; }
+
+.faq-item p {
+  margin: 0;
+  padding: 0 14px 13px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.faq-cta {
+  margin: 14px 0 0;
+  color: rgba(185, 168, 214, 0.6);
+  font-size: 12px;
+}
+
+.faq-cta a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .faq-section {
+    padding: 0 14px 16px;
+  }
+
+  .faq-inner {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .faq-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ============ 焦点可达性 ============ */
 
 .sr-only {
@@ -1052,6 +1161,7 @@ summary:focus-visible {
 /* 锚点跳转避开吸顶导航 */
 #wall,
 #baidu,
+#faq,
 #contact {
   scroll-margin-top: 90px;
 }

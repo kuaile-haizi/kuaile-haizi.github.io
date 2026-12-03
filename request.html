@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0612">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="代肝催工事务所免注册需求表单：填写游戏、需求、预算和联系方式，提交后生成查询码，店主联系确认。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23ff2d6f' d='M16 28S2 18 2 9.5C2 4.8 5.8 1 10.5 1c2.6 0 4.6 1.2 5.5 2.6C16.9 2.2 18.9 1 21.5 1 26.2 1 30 4.8 30 9.5 30 18 16 28 16 28Z'/%3E%3C/svg%3E">
+  <title>免注册提交需求 · 代肝催工事务所</title>
+  <link rel="stylesheet" href="messages.css">
+  <link rel="stylesheet" href="assets/intake.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-mark">✦</span>
+        <span>代肝催工事务所</span>
+      </a>
+      <div class="nav-right">
+        <a class="btn btn-ghost btn-sm" href="track.html">查询进度</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">返回首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page intake-page">
+    <section class="panel intake-panel">
+      <p class="eyebrow">PUBLIC REQUEST · 免注册</p>
+      <h1>先说说你要代肝什么</h1>
+      <p class="intake-lead">不用注册，填完会生成一个查询码。店主通过你留的微信 / QQ 联系你，确认价格、时间和账号风险后，才需要付款。联系方式只有店主能看到。</p>
+
+      <form class="intake-form" id="intakeForm" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span>游戏名称 <span class="req">*</span></span>
+            <input type="text" name="game" maxlength="40" placeholder="王者荣耀 / 原神 / 三角洲" required>
+          </label>
+          <label class="field">
+            <span>区服</span>
+            <input type="text" name="server" maxlength="40" placeholder="安卓微信区 / 官服 / 亚服">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>游戏昵称</span>
+            <input type="text" name="nickname" maxlength="40" placeholder="游戏里显示的名字">
+          </label>
+          <label class="field">
+            <span>预算</span>
+            <input type="text" name="budget" maxlength="40" placeholder="例如 200 以内 / 可谈">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>期望完成时间</span>
+            <input type="text" name="expected_time" maxlength="60" placeholder="今晚 / 本周内 / 不急">
+          </label>
+          <label class="field">
+            <span>联系方式类型</span>
+            <select name="contact_type">
+              <option value="wechat">微信</option>
+              <option value="qq">QQ</option>
+              <option value="other">其他</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>联系方式 <span class="req">*</span></span>
+          <input type="text" name="contact" maxlength="80" placeholder="微信号 / QQ 号（只有店主能看到）" required>
+        </label>
+
+        <label class="field">
+          <span>需求说明 <span class="req">*</span></span>
+          <textarea name="demand" rows="5" maxlength="800" placeholder="例如：王者 30 星上 50 星，主玩打野；原神刷完这期活动；三角洲打到指定段位…" required></textarea>
+        </label>
+
+        <label class="field">
+          <span>备注</span>
+          <textarea name="note" rows="2" maxlength="300" placeholder="账号情况、时间要求、能不能扫码登录等"></textarea>
+        </label>
+
+        <label class="intake-consent">
+          <input type="checkbox" id="intakeAgree" required>
+          <span>我已阅读并同意 <a href="terms.html" target="_blank" rel="noopener noreferrer">《付款与服务说明》</a> 和 <a href="privacy.html" target="_blank" rel="noopener noreferrer">《隐私政策》</a>，并了解代肝可能触发游戏账号风险。</span>
+        </label>
+
+        <div class="hp-field" aria-hidden="true">
+          <label>网站
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+
+        <button class="btn btn-primary intake-submit" type="submit" id="intakeSubmit">提交需求</button>
+        <p class="intake-msg" id="intakeMsg" role="status"></p>
+        <p class="intake-hint">提交后店主会主动联系你确认；不会自动扣款，也不会公开你的联系方式。</p>
+      </form>
+
+      <div class="intake-result" id="intakeResult" hidden>
+        <h2>需求已提交</h2>
+        <p>把查询码保存好。店主联系你之前，可以用它查看进度：</p>
+        <div class="intake-code" id="intakeCode">—</div>
+        <div class="intake-result-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="copyIntakeCode">复制查询码</button>
+          <a class="btn btn-primary btn-sm" id="trackIntakeLink" href="track.html">查看进度 →</a>
+        </div>
+      </div>
+
+      <p class="intake-footer">已经提交过？<a href="track.html">用查询码看进度</a>。有问题也可以从<a href="index.html#contact">首页联系方式</a>找店主。</p>
+    </section>
+  </main>
+
+  <script src="assets/supabase-config.js"></script>
+  <script src="assets/supabase-lazy.js"></script>
+  <script src="assets/intake.js"></script>
+</body>
+</html>

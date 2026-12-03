@@ -15,6 +15,19 @@
     completed: { label: '已完成', hint: '委托已完成，感谢老板照顾生意。' }
   };
 
+  var INTAKE_STATUS = {
+    new: { label: '待认领' },
+    contacted: { label: '已联系' },
+    converted: { label: '已转正式单' },
+    closed: { label: '已关闭' }
+  };
+
+  var CONTACT_TYPE = {
+    wechat: '微信',
+    qq: 'QQ',
+    other: '其他'
+  };
+
   var els = {
     loadingView: $('#loadingView'),
     authView: $('#authView'),
@@ -41,6 +54,8 @@
     publicNameMsg: $('#publicNameMsg'),
     wallAdminList: $('#wallAdminList'),
     wallAdminCount: $('#wallAdminCount'),
+    intakeAdminList: $('#intakeAdminList'),
+    intakeAdminCount: $('#intakeAdminCount'),
     adminList: $('#adminList'),
     cleanupBar: $('#cleanupBar'),
     statCards: $('#statCards'),
@@ -98,6 +113,8 @@
     bossUrgeStatsReady: true,
     wallPosts: [],
     wallPostsReady: true,
+    intakeRequests: [],
+    intakeLoaded: false,
     bossAccounts: [],
     bossVisible: PAGE_SIZE,
     ownerVisible: PAGE_SIZE,
@@ -167,7 +184,7 @@
         els.ownerView.hidden = false;
         els.ownerWelcome.textContent = '你正在以店主身份查看全部老板的需求。';
         await loadOwnerRequests();
-        await Promise.all([loadBossAccounts(), loadOwnerStats(), loadWallAdmin()]);
+        await Promise.all([loadBossAccounts(), loadOwnerStats(), loadWallAdmin(), loadIntakeRequests()]);
       } else {
         els.authView.hidden = true;
         els.ownerView.hidden = true;
@@ -467,6 +484,89 @@
       console.error(err);
       if (!silent) els.adminList.innerHTML = '<p class="empty">加载失败：' + escapeHtml(friendlyError(err)) + '</p>';
     }
+  }
+
+  async function loadIntakeRequests(silent) {
+    if (!els.intakeAdminList) return;
+    if (!silent) els.intakeAdminList.innerHTML = '<p class="empty">加载中…</p>';
+
+    try {
+      var res = await sb.rpc('owner_intake_requests', { p_limit: 80 });
+      if (res.error) throw res.error;
+      state.intakeRequests = Array.isArray(res.data) ? res.data : [];
+      state.intakeLoaded = true;
+      renderIntakeRequests();
+    } catch (err) {
+      console.warn('读取免注册待认领失败', err);
+      if (!silent) {
+        els.intakeAdminList.innerHTML = '<p class="empty">待认领列表暂时加载失败。</p>';
+      }
+    }
+  }
+
+  function renderIntakeRequests() {
+    if (!els.intakeAdminList) return;
+    els.intakeAdminCount.textContent = state.intakeRequests.length + ' 条';
+
+    if (!state.intakeRequests.length) {
+      els.intakeAdminList.innerHTML = '<p class="empty">还没有免注册需求。首页提交后会出现在这里。</p>';
+      return;
+    }
+
+    els.intakeAdminList.innerHTML = state.intakeRequests.map(function (item) {
+      var status = INTAKE_STATUS[item.status] || INTAKE_STATUS.new;
+      var contactType = CONTACT_TYPE[item.contact_type] || '其他';
+      var parts = [];
+      if (item.nickname) parts.push('昵称：' + escapeHtml(item.nickname));
+      parts.push('联系方式：' + contactType + ' ' + escapeHtml(item.contact));
+      if (item.budget) parts.push('预算：' + escapeHtml(item.budget));
+      if (item.expected_time) parts.push('期望：' + escapeHtml(item.expected_time));
+      parts.push('提交：' + escapeHtml(formatTime(item.created_at)));
+
+      var actions = (
+        '<button class="btn btn-ghost btn-sm" type="button" data-intake-copy="' + escapeHtml(item.contact) + '">复制联系方式</button>' +
+        (item.status !== 'contacted' ? '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="contacted">标记已联系</button>' : '') +
+        (item.status !== 'converted' ? '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="converted">转正式单</button>' : '') +
+        (item.status !== 'closed' ? '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="closed">关闭</button>' : '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="new">重新打开</button>') +
+        '<button class="btn btn-danger btn-sm" type="button" data-intake-delete="' + item.id + '">删除</button>'
+      );
+
+      return (
+        '<article class="intake-admin-card">' +
+          '<div class="intake-admin-head">' +
+            '<b>' + escapeHtml(item.game) + (item.server ? ' · ' + escapeHtml(item.server) : '') + '</b>' +
+            '<span class="intake-status is-' + escapeHtml(item.status) + '">' + escapeHtml(status.label) + '</span>' +
+          '</div>' +
+          '<p class="intake-meta">' + parts.join(' · ') + '</p>' +
+          '<p class="intake-demand">' + escapeHtml(item.demand) + '</p>' +
+          (item.note ? '<p class="intake-meta">备注：' + escapeHtml(item.note) + '</p>' : '') +
+          '<p class="intake-code-line">查询码 ' + escapeHtml(item.tracking_code) + '</p>' +
+          '<div class="intake-actions">' + actions + '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
   }
 
   async function loadBossAccounts() {
@@ -1297,6 +1397,7 @@
         loadOwnerRequests(true)
           .then(function () { return loadOwnerStats(); })
           .then(function () { return loadWallAdmin(); })
+          .then(function () { return loadIntakeRequests(true); })
           .finally(function () { state.autoBusy = false; });
       } else if (!els.bossView.hidden) {
         if (hasFocusInside(els.myList)) return;
@@ -1311,11 +1412,68 @@
     if (!els.ownerView.hidden && !hasFocusInside(els.ownerView)) {
       loadOwnerRequests(true)
         .then(function () { return loadOwnerStats(); })
-        .then(function () { return loadWallAdmin(); });
+        .then(function () { return loadWallAdmin(); })
+        .then(function () { return loadIntakeRequests(true); });
     } else if (!els.bossView.hidden && !hasFocusInside(els.myList)) {
       loadBossRequests(true);
     }
   });
+
+  if (els.intakeAdminList) {
+    els.intakeAdminList.addEventListener('click', async function (event) {
+      var copyBtn = event.target.closest('button[data-intake-copy]');
+      if (copyBtn) {
+        try {
+          await copyToClipboard(copyBtn.getAttribute('data-intake-copy') || '');
+          toast('联系方式已复制');
+        } catch (err) {
+          toast('复制失败，请手动选中复制。', true);
+        }
+        return;
+      }
+
+      var statusBtn = event.target.closest('button[data-intake-status]');
+      if (statusBtn) {
+        var id = Number(statusBtn.getAttribute('data-intake-id'));
+        var next = statusBtn.getAttribute('data-intake-status');
+        if (!id || !next) return;
+        if (next === 'converted' && !window.confirm('标记为已转正式单？')) return;
+        if (next === 'closed' && !window.confirm('关闭这条免注册需求？')) return;
+
+        statusBtn.disabled = true;
+        try {
+          var res = await sb.rpc('owner_update_intake_status', { p_id: id, p_status: next });
+          if (res.error) throw res.error;
+          toast('状态已更新。');
+          await loadIntakeRequests(true);
+        } catch (err) {
+          console.error(err);
+          toast('更新失败：' + friendlyError(err), true);
+          statusBtn.disabled = false;
+        }
+        return;
+      }
+
+      var deleteBtn = event.target.closest('button[data-intake-delete]');
+      if (deleteBtn) {
+        var delId = Number(deleteBtn.getAttribute('data-intake-delete'));
+        if (!delId) return;
+        if (!window.confirm('删除后不可恢复，确定删除这条免注册需求？')) return;
+
+        deleteBtn.disabled = true;
+        try {
+          var delRes = await sb.rpc('owner_delete_intake_request', { p_id: delId });
+          if (delRes.error) throw delRes.error;
+          toast('已删除。');
+          await loadIntakeRequests(true);
+        } catch (err) {
+          console.error(err);
+          toast('删除失败：' + friendlyError(err), true);
+          deleteBtn.disabled = false;
+        }
+      }
+    });
+  }
 
   els.adminList.addEventListener('click', async function (event) {
     var removeResultBtn = event.target.closest('button[data-remove-result]');
@@ -1577,7 +1735,7 @@
   els.ownerRefresh.addEventListener('click', async function () {
     els.ownerRefresh.disabled = true;
     await loadOwnerRequests();
-    await Promise.all([loadBossAccounts(), loadOwnerStats(), loadWallAdmin()]);
+    await Promise.all([loadBossAccounts(), loadOwnerStats(), loadWallAdmin(), loadIntakeRequests()]);
     els.ownerRefresh.disabled = false;
     toast('已刷新');
   });

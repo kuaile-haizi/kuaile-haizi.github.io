@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0612">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="代肝催工事务所查询码进度查询：输入提交时生成的查询码，查看店主是否已联系或转正式单。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23ff2d6f' d='M16 28S2 18 2 9.5C2 4.8 5.8 1 10.5 1c2.6 0 4.6 1.2 5.5 2.6C16.9 2.2 18.9 1 21.5 1 26.2 1 30 4.8 30 9.5 30 18 16 28 16 28Z'/%3E%3C/svg%3E">
+  <title>查询进度 · 代肝催工事务所</title>
+  <link rel="stylesheet" href="messages.css">
+  <link rel="stylesheet" href="assets/intake.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-mark">✦</span>
+        <span>代肝催工事务所</span>
+      </a>
+      <div class="nav-right">
+        <a class="btn btn-ghost btn-sm" href="request.html">免注册提交</a>
+        <a class="btn btn-ghost btn-sm" href="index.html">返回首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page track-page">
+    <section class="panel track-panel">
+      <p class="eyebrow">TRACK · 查询进度</p>
+      <h1>查询码进度</h1>
+      <p class="intake-lead">输入提交需求后生成的 10 位查询码。这里只显示游戏和状态，不会显示你的联系方式、游戏账号或需求内容。</p>
+
+      <form class="track-form" id="trackForm" novalidate>
+        <input type="text" id="trackCode" name="code" maxlength="20" placeholder="例如 A1B2C3D4E5" autocomplete="off" spellcheck="false" aria-label="查询码" required>
+        <button class="btn btn-primary" type="submit" id="trackSubmit">查询</button>
+      </form>
+      <p class="intake-msg" id="trackMsg" role="status"></p>
+
+      <div class="track-result" id="trackResult" hidden>
+        <p class="track-game" id="trackGame"></p>
+        <h2 id="trackTitle">待认领</h2>
+        <span class="track-status" id="trackStatus">待认领</span>
+        <p class="track-hint" id="trackHint"></p>
+
+        <ol class="track-timeline" id="trackTimeline" aria-label="处理进度">
+          <li class="track-step" data-step="new">已提交</li>
+          <li class="track-step" data-step="contacted">已联系</li>
+          <li class="track-step" data-step="converted">已转正式单</li>
+        </ol>
+
+        <div class="track-times">
+          <div>提交时间：<span id="trackCreated">—</span></div>
+          <div>最后更新：<span id="trackUpdated">—</span></div>
+        </div>
+      </div>
+
+      <p class="intake-footer">查询码丢了？如果还记得提交时留的联系方式，可以从<a href="index.html#contact">首页联系方式</a>找店主人工查。</p>
+    </section>
+  </main>
+
+  <script src="assets/supabase-config.js"></script>
+  <script src="assets/supabase-lazy.js"></script>
+  <script src="assets/track.js"></script>
+</body>
+</html>

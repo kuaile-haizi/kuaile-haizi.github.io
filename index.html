@@ -10,7 +10,7 @@
   <meta name="description" content="代肝催工事务所：老板代肝需求留言板、完成截图查看、老板留言墙、微信付款与联系店主。按一下还能抽一鞭代肝人，好感度+1。">
   <link rel="canonical" href="https://heimaojingzhang.xin/">
   <link rel="preconnect" href="https://hxxqacdeioshtvzhgroj.supabase.co" crossorigin>
-  <link rel="preload" as="image" href="assets/avatar.jpg">
+  <link rel="preload" as="image" href="assets/avatar.webp" type="image/webp">
   <meta property="og:type" content="website">
   <meta property="og:title" content="代肝催工事务所 · 好感度+1">
   <meta property="og:description" content="老板代肝需求留言板、完成截图、老板留言墙、微信付款与联系店主。">
@@ -41,9 +41,70 @@
     "url": "https://heimaojingzhang.xin/",
     "image": "https://heimaojingzhang.xin/preview.png",
     "description": "代肝需求留言板、完成截图、老板留言墙、微信付款与联系店主。",
-    "telephone": ["+86-18974864596", "+86-18570157160"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "url": "https://heimaojingzhang.xin/#contact",
+      "availableLanguage": "zh-CN"
+    },
     "areaServed": "CN",
     "priceRange": "¥¥"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "接哪些游戏？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "王者荣耀、原神、三角洲等常见需求都可以先提交；具体区服、段位和活动能不能接，以店主联系确认的答复为准。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "怎么报价？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "按游戏、区服、当前进度、目标、时间要求单独报价。提交需求后店主会联系确认，确认价格前不需要付款。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "多久能完成？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "按需求量和排期确认；急单请提前说明，店主会告知最早完成时间。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "代肝封号谁负责？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "代肝可能违反游戏官方规则，存在封号、限制或数据丢失风险。请先阅读《付款与服务说明》并自行评估，确认愿意承担后再下单。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "怎么退款？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "未开始可协商取消；已开始的按实际进度协商；已完成的服务不支持无理由退款。具体以《付款与服务说明》为准。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "需要提供密码吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "只提供完成服务所必需的信息；建议使用临时密码或扫码登录，服务完成后及时修改密码并开启二次验证。"
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -99,7 +160,7 @@
         <div class="ring ring-dashed" aria-hidden="true"></div>
 
         <div class="avatar-frame" id="avatarFrame" title="点它一鞭">
-          <img class="avatar-img" id="avatarImg" src="assets/placeholder.svg" alt="被催促的代肝人头像" draggable="false" fetchpriority="high" decoding="async">
+          <img class="avatar-img" id="avatarImg" src="assets/placeholder.svg" alt="被催促的代肝人头像" width="337" height="338" draggable="false" fetchpriority="high" decoding="async">
           <div class="slash-layer" aria-hidden="true">
             <span class="slash s1"></span>
             <span class="slash s2"></span>
@@ -157,6 +218,7 @@
         <span class="boss-cta-arrow" aria-hidden="true">→</span>
       </a>
       <div class="action-links">
+        <a class="contact-jump" href="request.html">📝 免注册下单 →</a>
         <a class="contact-jump" href="#wall">⭐ 老板留言墙 ↓</a>
         <a class="contact-jump" href="#baidu">🔍 百度搜索 ↓</a>
         <a class="contact-jump" href="#contact">💬 联系店主 / 微信付款 ↓</a>
@@ -213,6 +275,41 @@
     </div>
   </section>
 
+  <!-- 常见问题 -->
+  <section class="faq-section" id="faq" data-reveal>
+    <div class="faq-inner">
+      <p class="faq-eyebrow">FAQ · 常见问题</p>
+      <h2>下单前先看这几条</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>接哪些游戏？</summary>
+          <p>王者荣耀、原神、三角洲等常见需求都可以先提交；具体区服、段位和活动能不能接，以店主联系确认的答复为准。</p>
+        </details>
+        <details class="faq-item">
+          <summary>怎么报价？</summary>
+          <p>按游戏、区服、当前进度、目标、时间要求单独报价。提交需求后店主会联系确认，确认价格前不需要付款。</p>
+        </details>
+        <details class="faq-item">
+          <summary>多久能完成？</summary>
+          <p>按需求量和排期确认；急单请提前说明，店主会告知最早完成时间。</p>
+        </details>
+        <details class="faq-item">
+          <summary>代肝封号谁负责？</summary>
+          <p>代肝可能违反游戏官方规则，存在封号、限制或数据丢失风险。请先阅读《付款与服务说明》并自行评估，确认愿意承担后再下单。</p>
+        </details>
+        <details class="faq-item">
+          <summary>怎么退款？</summary>
+          <p>未开始可协商取消；已开始的按实际进度协商；已完成的服务不支持无理由退款。具体以《付款与服务说明》为准。</p>
+        </details>
+        <details class="faq-item">
+          <summary>需要提供密码吗？</summary>
+          <p>只提供完成服务所必需的信息；建议使用临时密码或扫码登录，服务完成后及时修改密码并开启二次验证。</p>
+        </details>
+      </div>
+      <p class="faq-cta">还有别的问题？<a href="request.html">免注册提交需求，让店主联系你 →</a></p>
+    </div>
+  </section>
+
   <!-- 百度搜索 -->
   <section class="baidu-section" id="baidu" data-reveal>
     <div class="baidu-inner">
@@ -234,7 +331,7 @@
       <div class="contact-copy">
         <p class="contact-eyebrow">CONTACT · 联系店主</p>
         <h2>下单 / 付款 / 售后</h2>
-        <p class="contact-lead">加微信、进 QQ 群或直接打电话都行；付款请展开右侧收款码，阅读并同意说明后扫码，付完把截图发给店主。</p>
+        <p class="contact-lead">加微信、进 QQ 群都行；付款请展开右侧收款码，阅读并同意说明后扫码，付完把截图发给店主。</p>
         <div class="contact-rows">
           <div class="contact-row">
             <span class="contact-label">微信号</span>
@@ -246,18 +343,8 @@
             <b class="contact-value">617705395</b>
             <button class="contact-copy-btn" type="button" data-copy="617705395" aria-label="复制 QQ 群号 617705395">复制</button>
           </div>
-          <div class="contact-row">
-            <span class="contact-label">电话 1</span>
-            <a class="contact-value" href="tel:18974864596">18974864596</a>
-            <button class="contact-copy-btn" type="button" data-copy="18974864596" aria-label="复制电话 18974864596">复制</button>
-          </div>
-          <div class="contact-row">
-            <span class="contact-label">电话 2</span>
-            <a class="contact-value" href="tel:18570157160">18570157160</a>
-            <button class="contact-copy-btn" type="button" data-copy="18570157160" aria-label="复制电话 18570157160">复制</button>
-          </div>
         </div>
-        <p class="contact-note">加微信请备注「代肝」；QQ 群搜群号加入；电话如未接通，发短信或加微信留言。<span class="contact-legal"><a href="terms.html">付款与服务说明</a> · <a href="privacy.html">隐私政策</a></span></p>
+        <p class="contact-note">加微信请备注「代肝」；QQ 群搜群号加入；如果没回复，在微信或 QQ 群留言。<span class="contact-legal"><a href="terms.html">付款与服务说明</a> · <a href="privacy.html">隐私政策</a></span></p>
       </div>
       <div class="pay-card">
         <details class="pay-details">
@@ -287,8 +374,8 @@
 
   <script src="app.js"></script>
   <script src="assets/contact.js"></script>
-  <script src="vendor/supabase.js"></script>
   <script src="assets/supabase-config.js"></script>
+  <script src="assets/supabase-lazy.js"></script>
   <script src="assets/urge-tracker.js"></script>
   <script src="assets/wall.js"></script>
   <script src="assets/motion.js"></script>
