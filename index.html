@@ -1,24 +1,51 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="reveal-ready">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0612">
+  <meta name="color-scheme" content="dark">
   <meta name="baidu-site-verification" content="codeva-6WNXp0s3dZ">
   <meta name="applicable-device" content="pc,mobile">
-  <meta name="description" content="按一下按钮，抽一鞭代肝人，好感度随机 +1。">
+  <meta name="description" content="代肝催工事务所：老板代肝需求留言板、完成截图查看、老板留言墙、微信付款与联系店主。按一下还能抽一鞭代肝人，好感度+1。">
   <link rel="canonical" href="https://heimaojingzhang.xin/">
+  <link rel="preconnect" href="https://hxxqacdeioshtvzhgroj.supabase.co" crossorigin>
+  <link rel="preload" as="image" href="assets/avatar.jpg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="代肝催工事务所 · 好感度+1">
-  <meta property="og:description" content="按一下按钮，抽一鞭代肝人，好感度随机 +1。">
+  <meta property="og:description" content="老板代肝需求留言板、完成截图、老板留言墙、微信付款与联系店主。">
   <meta property="og:url" content="https://heimaojingzhang.xin/">
   <meta property="og:image" content="https://heimaojingzhang.xin/preview.png">
+  <meta property="og:image:alt" content="代肝催工事务所首页预览">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="代肝催工事务所 · 好感度+1">
+  <meta name="twitter:description" content="老板代肝需求留言板、完成截图、老板留言墙、微信付款与联系店主。">
+  <meta name="twitter:image" content="https://heimaojingzhang.xin/preview.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23ff2d6f' d='M16 28S2 18 2 9.5C2 4.8 5.8 1 10.5 1c2.6 0 4.6 1.2 5.5 2.6C16.9 2.2 18.9 1 21.5 1 26.2 1 30 4.8 30 9.5 30 18 16 28 16 28Z'/%3E%3C/svg%3E">
   <title>代肝催工事务所 · 好感度+1</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assets/contact.css">
   <link rel="stylesheet" href="assets/wall.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <script>
+    window.setTimeout(function () {
+      if (!window.__motionReady) document.documentElement.classList.remove('reveal-ready');
+    }, 2500);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "代肝催工事务所",
+    "url": "https://heimaojingzhang.xin/",
+    "image": "https://heimaojingzhang.xin/preview.png",
+    "description": "代肝需求留言板、完成截图、老板留言墙、微信付款与联系店主。",
+    "telephone": ["+86-18974864596", "+86-18570157160"],
+    "areaServed": "CN",
+    "priceRange": "¥¥"
+  }
+  </script>
 </head>
 <body>
   <!-- 背景层 -->
@@ -71,7 +98,7 @@
         <div class="ring ring-dashed" aria-hidden="true"></div>
 
         <div class="avatar-frame" id="avatarFrame" title="点它一鞭">
-          <img class="avatar-img" id="avatarImg" src="assets/placeholder.svg" alt="被催促的代肝人头像" draggable="false">
+          <img class="avatar-img" id="avatarImg" src="assets/placeholder.svg" alt="被催促的代肝人头像" draggable="false" fetchpriority="high" decoding="async">
           <div class="slash-layer" aria-hidden="true">
             <span class="slash s1"></span>
             <span class="slash s2"></span>
@@ -137,7 +164,7 @@
   </main>
 
   <!-- 老板留言墙 -->
-  <section class="wall" id="wall">
+  <section class="wall" id="wall" data-reveal>
     <div class="wall-inner">
       <div class="wall-head">
         <p class="wall-eyebrow">BOSS WALL · 老板留言墙</p>
@@ -162,11 +189,11 @@
             <div class="wall-rating">
               <span>评分（可选）</span>
               <div class="wall-stars" id="wallStars" role="group" aria-label="评分">
-                <button type="button" data-star="1" aria-label="1 星">★</button>
-                <button type="button" data-star="2" aria-label="2 星">★</button>
-                <button type="button" data-star="3" aria-label="3 星">★</button>
-                <button type="button" data-star="4" aria-label="4 星">★</button>
-                <button type="button" data-star="5" aria-label="5 星">★</button>
+                <button type="button" data-star="1" aria-label="1 星" aria-pressed="false">★</button>
+                <button type="button" data-star="2" aria-label="2 星" aria-pressed="false">★</button>
+                <button type="button" data-star="3" aria-label="3 星" aria-pressed="false">★</button>
+                <button type="button" data-star="4" aria-label="4 星" aria-pressed="false">★</button>
+                <button type="button" data-star="5" aria-label="5 星" aria-pressed="false">★</button>
               </div>
             </div>
             <button class="wall-submit" id="wallSubmit" type="submit">发布到留言墙</button>
@@ -186,14 +213,14 @@
   </section>
 
   <!-- 百度搜索 -->
-  <section class="baidu-section" id="baidu">
+  <section class="baidu-section" id="baidu" data-reveal>
     <div class="baidu-inner">
       <div class="baidu-copy">
         <p class="baidu-eyebrow">SEARCH</p>
         <b>百度搜索</b>
         <span>搜攻略、搜行情，搜索会跳转到百度</span>
       </div>
-      <form class="baidu-form" action="https://www.baidu.com/s" method="get" target="_blank" accept-charset="UTF-8">
+      <form class="baidu-form" action="https://www.baidu.com/s" method="get" target="_blank" accept-charset="UTF-8" role="search" aria-label="百度搜索">
         <input type="search" name="wd" placeholder="输入关键词，百度一下…" autocomplete="off" aria-label="百度搜索关键词" required>
         <button type="submit">百度一下</button>
       </form>
@@ -201,7 +228,7 @@
   </section>
 
   <!-- 联系店主 / 微信经营收款码 -->
-  <footer class="contact" id="contact">
+  <footer class="contact" id="contact" data-reveal>
     <div class="contact-inner">
       <div class="contact-copy">
         <p class="contact-eyebrow">CONTACT · 联系店主</p>
@@ -211,22 +238,22 @@
           <div class="contact-row">
             <span class="contact-label">微信号</span>
             <b class="contact-value">L-UAV-JH1110</b>
-            <button class="contact-copy-btn" type="button" data-copy="L-UAV-JH1110">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="L-UAV-JH1110" aria-label="复制微信号 L-UAV-JH1110">复制</button>
           </div>
           <div class="contact-row">
             <span class="contact-label">QQ 群</span>
             <b class="contact-value">617705395</b>
-            <button class="contact-copy-btn" type="button" data-copy="617705395">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="617705395" aria-label="复制 QQ 群号 617705395">复制</button>
           </div>
           <div class="contact-row">
             <span class="contact-label">电话 1</span>
             <a class="contact-value" href="tel:18974864596">18974864596</a>
-            <button class="contact-copy-btn" type="button" data-copy="18974864596">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="18974864596" aria-label="复制电话 18974864596">复制</button>
           </div>
           <div class="contact-row">
             <span class="contact-label">电话 2</span>
             <a class="contact-value" href="tel:18570157160">18570157160</a>
-            <button class="contact-copy-btn" type="button" data-copy="18570157160">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="18570157160" aria-label="复制电话 18570157160">复制</button>
           </div>
         </div>
         <p class="contact-note">加微信请备注「代肝」；QQ 群搜群号加入；电话如未接通，发短信或加微信留言。</p>
@@ -237,11 +264,11 @@
           <div class="pay-panel">
             <div class="pay-consent">
               <input type="checkbox" id="payAgree" data-pay-agree>
-              <label for="payAgree">我已阅读并同意 <a href="terms.html" target="_blank" rel="noreferrer">《付款与服务说明》</a>，并了解代肝服务的账号风险与退款规则。</label>
+              <label for="payAgree">我已阅读并同意 <a href="terms.html" target="_blank" rel="noopener noreferrer">《付款与服务说明》</a>，并了解代肝服务的账号风险与退款规则。</label>
             </div>
             <button class="pay-agree-btn" type="button" data-pay-confirm disabled>同意并查看收款码</button>
             <div class="pay-qr" hidden>
-              <img class="pay-img" src="assets/wechat-pay.png" alt="微信经营收款码" loading="lazy">
+              <img class="pay-img" src="assets/wechat-pay.png" alt="微信经营收款码" loading="lazy" decoding="async">
               <span class="pay-fallback">收款码<br>暂未上传</span>
             </div>
           </div>
@@ -263,5 +290,6 @@
   <script src="assets/supabase-config.js"></script>
   <script src="assets/urge-tracker.js"></script>
   <script src="assets/wall.js"></script>
+  <script src="assets/motion.js"></script>
 </body>
 </html>

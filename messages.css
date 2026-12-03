@@ -285,6 +285,7 @@ h2 {
   padding: 9px 14px;
   border-radius: 10px;
   font-size: 12.5px;
+  min-height: 36px;
 }
 
 .btn-ok {
@@ -1419,6 +1420,7 @@ h2 {
     max-width: 560px;
     gap: 30px;
     padding-top: 18px;
+    padding-bottom: 22px;
   }
 
   .auth-panel { order: 1; margin: 0 auto; max-width: 100%; }
@@ -1439,7 +1441,7 @@ h2 {
   .nav-user { max-width: 120px; font-size: 11px; padding: 6px 9px; }
   .btn-sm { padding: 8px 11px; font-size: 11.5px; }
 
-  .page { padding: 16px 14px 70px; }
+  .page { padding: 16px 14px 44px; }
   .page-head { align-items: flex-start; margin-bottom: 18px; }
   .page-head h1 { font-size: 26px; }
   .page-sub { font-size: 12.5px; }
@@ -1465,5 +1467,22 @@ h2 {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid rgba(255, 209, 102, 0.9);
+  outline-offset: 3px;
+}
+
+#contact {
+  scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

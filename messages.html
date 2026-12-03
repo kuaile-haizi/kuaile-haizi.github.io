@@ -1,16 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="reveal-ready">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0612">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="老板代肝需求留言板：登记游戏、账号、昵称和需求，店主处理后可查看进度。">
+  <link rel="preconnect" href="https://hxxqacdeioshtvzhgroj.supabase.co" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23ff2d6f' d='M16 28S2 18 2 9.5C2 4.8 5.8 1 10.5 1c2.6 0 4.6 1.2 5.5 2.6C16.9 2.2 18.9 1 21.5 1 26.2 1 30 4.8 30 9.5 30 18 16 28 16 28Z'/%3E%3C/svg%3E">
   <title>老板留言 · 代肝催工事务所</title>
   <link rel="stylesheet" href="messages.css">
   <link rel="stylesheet" href="assets/contact.css">
   <link rel="stylesheet" href="assets/wall.css">
+  <link rel="stylesheet" href="assets/motion.css">
+  <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <script>
+    window.setTimeout(function () {
+      if (!window.__motionReady) document.documentElement.classList.remove('reveal-ready');
+    }, 2500);
+  </script>
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -265,7 +274,7 @@
   </main>
 
   <!-- 联系店主 / 微信经营收款码 -->
-  <footer class="contact" id="contact">
+  <footer class="contact" id="contact" data-reveal>
     <div class="contact-inner">
       <div class="contact-copy">
         <p class="contact-eyebrow">CONTACT · 联系店主</p>
@@ -275,22 +284,22 @@
           <div class="contact-row">
             <span class="contact-label">微信号</span>
             <b class="contact-value">L-UAV-JH1110</b>
-            <button class="contact-copy-btn" type="button" data-copy="L-UAV-JH1110">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="L-UAV-JH1110" aria-label="复制微信号 L-UAV-JH1110">复制</button>
           </div>
           <div class="contact-row">
             <span class="contact-label">QQ 群</span>
             <b class="contact-value">617705395</b>
-            <button class="contact-copy-btn" type="button" data-copy="617705395">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="617705395" aria-label="复制 QQ 群号 617705395">复制</button>
           </div>
           <div class="contact-row">
             <span class="contact-label">电话 1</span>
             <a class="contact-value" href="tel:18974864596">18974864596</a>
-            <button class="contact-copy-btn" type="button" data-copy="18974864596">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="18974864596" aria-label="复制电话 18974864596">复制</button>
           </div>
           <div class="contact-row">
             <span class="contact-label">电话 2</span>
             <a class="contact-value" href="tel:18570157160">18570157160</a>
-            <button class="contact-copy-btn" type="button" data-copy="18570157160">复制</button>
+            <button class="contact-copy-btn" type="button" data-copy="18570157160" aria-label="复制电话 18570157160">复制</button>
           </div>
         </div>
         <p class="contact-note">加微信请备注「代肝」；QQ 群搜群号加入；电话如未接通，发短信或加微信留言。</p>
@@ -301,11 +310,11 @@
           <div class="pay-panel">
             <div class="pay-consent">
               <input type="checkbox" id="payAgree" data-pay-agree>
-              <label for="payAgree">我已阅读并同意 <a href="terms.html" target="_blank" rel="noreferrer">《付款与服务说明》</a>，并了解代肝服务的账号风险与退款规则。</label>
+              <label for="payAgree">我已阅读并同意 <a href="terms.html" target="_blank" rel="noopener noreferrer">《付款与服务说明》</a>，并了解代肝服务的账号风险与退款规则。</label>
             </div>
             <button class="pay-agree-btn" type="button" data-pay-confirm disabled>同意并查看收款码</button>
             <div class="pay-qr" hidden>
-              <img class="pay-img" src="assets/wechat-pay.png" alt="微信经营收款码" loading="lazy">
+              <img class="pay-img" src="assets/wechat-pay.png" alt="微信经营收款码" loading="lazy" decoding="async">
               <span class="pay-fallback">收款码<br>暂未上传</span>
             </div>
           </div>
@@ -347,5 +356,6 @@
   <script src="assets/supabase-config.js"></script>
   <script src="messages.js"></script>
   <script src="assets/contact.js"></script>
+  <script src="assets/motion.js"></script>
 </body>
 </html>

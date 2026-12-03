@@ -1029,6 +1029,26 @@ body {
   outline-offset: 5px;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid rgba(255, 209, 102, 0.9);
+  outline-offset: 3px;
+}
+
+/* 锚点跳转避开吸顶导航 */
+#wall,
+#baidu,
+#contact {
+  scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ============ 动画 ============ */
 
 @keyframes spin {
@@ -1212,7 +1232,7 @@ body {
   .stat-value { font-size: 16px; }
   .stat-value--small { font-size: 15px; }
   .stat-unit { display: none; }
-  .sound-toggle { width: 34px; height: 34px; font-size: 14px; }
+  .sound-toggle { width: 38px; height: 38px; font-size: 14px; }
 
   .avatar-wrap { width: clamp(200px, 62vw, 262px); }
   .ring-outer { inset: -12px; }
