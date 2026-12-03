@@ -165,6 +165,30 @@ a.contact-value:hover {
   color: rgba(185, 168, 214, 0.55);
 }
 
+.contact-legal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: 6px;
+}
+
+.contact-legal a {
+  color: var(--gold, #ffd166);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact-legal a:hover {
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .contact-legal {
+    display: flex;
+    margin: 6px 0 0;
+  }
+}
+
 .pay-card {
   display: flex;
   flex-direction: column;
