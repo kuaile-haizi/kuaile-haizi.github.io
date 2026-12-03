@@ -57,7 +57,7 @@
   function errorText(err) {
     var message = (err && (err.message || err.details || err.hint)) || String(err || '操作失败');
     if (/Could not find the function|schema cache|does not exist/i.test(message)) {
-      return '留言墙还没启用，请先运行 migration-008。';
+      return '留言墙暂时不可用，稍后再试。';
     }
     if (/permission denied|row-level security|42501/i.test(message)) {
       return '没有权限发布留言，请重新登录后再试。';
@@ -82,14 +82,15 @@
 
   function renderFeed(rows) {
     if (!Array.isArray(rows) || !rows.length) {
-      feed.innerHTML = '<p class="wall-empty">还没有留言，登录后可以做第一个。</p>';
+      feed.innerHTML = '<p class="wall-empty">还没有老板留言，来做第一个。</p>';
       return;
     }
 
-    feed.innerHTML = rows.map(function (row) {
+    feed.innerHTML = rows.map(function (row, index) {
       var stars = starsText(row.rating);
+      var delay = Math.min(index, 8) * 55;
       return (
-        '<article class="wall-card">' +
+        '<article class="wall-card" style="animation-delay:' + delay + 'ms">' +
           '<div class="wall-card-top">' +
             '<span class="wall-nickname" title="' + escapeHtml(row.display_name) + '">' +
               escapeHtml(row.display_name || '老板') +
@@ -104,6 +105,7 @@
   }
 
   async function loadFeed() {
+    feed.setAttribute('aria-busy', 'true');
     feed.innerHTML = '<p class="wall-loading">正在加载留言…</p>';
     try {
       var res = await client.rpc('public_wall_feed', { p_limit: 9 });
@@ -111,9 +113,17 @@
       renderFeed(res.data || []);
     } catch (err) {
       console.warn('读取留言墙失败', err);
-      feed.innerHTML = '<p class="wall-error">' + escapeHtml(errorText(err)) + '</p>';
+      feed.innerHTML =
+        '<p class="wall-error">留言墙暂时加载失败，稍后再来看看。</p>' +
+        '<button class="wall-retry" type="button" data-wall-retry>重试</button>';
+    } finally {
+      feed.setAttribute('aria-busy', 'false');
     }
   }
+
+  feed.addEventListener('click', function (event) {
+    if (event.target.closest('[data-wall-retry]')) loadFeed();
+  });
 
   function showLoggedOut() {
     if (els.form) els.form.hidden = true;
@@ -139,7 +149,9 @@
   function updateStars() {
     if (!els.stars) return;
     Array.prototype.slice.call(els.stars.querySelectorAll('button')).forEach(function (button) {
-      button.classList.toggle('is-on', Number(button.getAttribute('data-star')) <= state.rating);
+      var active = Number(button.getAttribute('data-star')) <= state.rating;
+      button.classList.toggle('is-on', active);
+      button.setAttribute('aria-pressed', String(active));
     });
   }
 

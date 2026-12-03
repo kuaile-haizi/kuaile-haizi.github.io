@@ -195,6 +195,29 @@
 
 .wall-error { color: #ff8aa0; }
 
+.wall-retry {
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-height: 36px;
+  margin: -10px auto 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted, #b9a8d6);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.wall-retry:hover {
+  color: #fff;
+  border-color: rgba(255, 209, 102, 0.5);
+  background: rgba(255, 209, 102, 0.1);
+}
+
 .wall-side {
   display: flex;
   flex-direction: column;
@@ -282,6 +305,10 @@
 }
 
 .wall-stars button {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 36px;
   padding: 0 2px;
   border: 0;
   background: transparent;

@@ -12,6 +12,7 @@
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px 56px;
+  scroll-margin-top: 90px;
 }
 
 .contact-inner {
@@ -98,8 +99,10 @@ a.contact-value:hover {
 
 .contact-copy-btn {
   flex: none;
+  min-width: 48px;
+  min-height: 36px;
   margin-left: auto;
-  padding: 5px 10px;
+  padding: 6px 11px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
@@ -126,8 +129,9 @@ a.contact-value:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 36px;
   margin-top: 2px;
-  padding: 5px 10px;
+  padding: 7px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 209, 102, 0.22);
   background: rgba(255, 209, 102, 0.06);
@@ -356,6 +360,14 @@ a.contact-value:hover {
     gap: 18px;
     padding: 18px;
     border-radius: 18px;
+  }
+
+  .contact-copy-btn {
+    min-height: 38px;
+  }
+
+  .contact-jump {
+    min-height: 38px;
   }
 
   .pay-card {

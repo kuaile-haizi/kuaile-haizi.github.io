@@ -1,0 +1,69 @@
+/* ============================================================
+   轻量动效：滚动淡入 / 留言卡片错峰 / 微交互
+   所有动效都尊重 prefers-reduced-motion
+   ============================================================ */
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-ready .wall.is-revealed .wall-card {
+  animation: wall-card-in 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes wall-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.contact-copy-btn.is-done {
+  animation: copy-pop 0.32s ease;
+}
+
+@keyframes copy-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.pay-details[open] .pay-panel {
+  animation: pay-panel-in 0.28s ease;
+}
+
+@keyframes pay-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .wall-card,
+  .contact-copy-btn.is-done,
+  .pay-details[open] .pay-panel {
+    animation: none !important;
+  }
+}
