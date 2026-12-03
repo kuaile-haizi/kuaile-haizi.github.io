@@ -832,7 +832,8 @@ body {
   letter-spacing: 0.24em;
 }
 
-.baidu-copy b {
+.baidu-copy-title {
+  margin: 0;
   font-size: 14px;
   letter-spacing: 0.04em;
 }
@@ -1021,6 +1022,18 @@ body {
 }
 
 /* ============ 焦点可达性 ============ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .whip-btn:focus-visible,
 .sound-toggle:focus-visible,
