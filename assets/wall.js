@@ -29,6 +29,8 @@
     busy: false
   };
 
+  var client = null;
+
   function escapeHtml(value) {
     return String(value === null || value === undefined ? '' : value)
       .replace(/&/g, '&amp;')
@@ -269,14 +271,50 @@
     });
   }
 
-  if (!window.supabase || !cfg.url || !cfg.anonKey) {
+  function startWall() {
+    if (window.DSH_SUPABASE) {
+      window.DSH_SUPABASE.getClient().then(function (supabaseClient) {
+        client = supabaseClient;
+        loadFeed();
+        loadSession();
+      }).catch(function (err) {
+        console.warn('留言墙加载 Supabase 失败', err);
+        feed.innerHTML = '<p class="wall-error">留言墙暂时加载失败，稍后再来看看。</p>';
+        showLoggedOut();
+      });
+      return;
+    }
+
+    if (window.supabase && cfg.url && cfg.anonKey) {
+      try {
+        client = window.supabase.createClient(cfg.url, cfg.anonKey);
+        loadFeed();
+        loadSession();
+        return;
+      } catch (err) {
+        console.warn('留言墙初始化失败', err);
+      }
+    }
+
+    feed.innerHTML = '<p class="wall-error">留言墙配置缺失，暂时无法加载。</p>';
+    showLoggedOut();
+  }
+
+  if (!window.DSH_SUPABASE && (!window.supabase || !cfg.url || !cfg.anonKey)) {
     feed.innerHTML = '<p class="wall-error">留言墙配置缺失，暂时无法加载。</p>';
     showLoggedOut();
     return;
   }
 
-  var client = window.supabase.createClient(cfg.url, cfg.anonKey);
-
-  loadFeed();
-  loadSession();
+  var wallRoot = document.getElementById('wall') || feed;
+  if ('IntersectionObserver' in window) {
+    var wallObserver = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      wallObserver.disconnect();
+      startWall();
+    }, { rootMargin: '200px 0px' });
+    wallObserver.observe(wallRoot);
+  } else {
+    startWall();
+  }
 })();

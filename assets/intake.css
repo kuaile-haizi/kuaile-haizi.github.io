@@ -1,0 +1,463 @@
+/* ============================================================
+   免注册需求表单 / 查询进度 / 店主待认领
+   ============================================================ */
+
+.intake-page,
+.track-page {
+  max-width: 920px;
+}
+
+.intake-panel {
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.intake-panel h1 {
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.intake-lead {
+  max-width: 660px;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.intake-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.intake-form .field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.intake-form .field > span .req {
+  color: var(--pink-soft);
+}
+
+.intake-form input,
+.intake-form select,
+.intake-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 4, 16, 0.55);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.intake-form select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.intake-form input::placeholder,
+.intake-form textarea::placeholder {
+  color: rgba(185, 168, 214, 0.5);
+}
+
+.intake-form input:focus,
+.intake-form select:focus,
+.intake-form textarea:focus {
+  border-color: rgba(255, 122, 168, 0.7);
+  box-shadow: 0 0 0 3px rgba(255, 45, 111, 0.15);
+  background: rgba(8, 4, 16, 0.8);
+}
+
+.intake-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.intake-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 209, 102, 0.2);
+  background: rgba(255, 209, 102, 0.05);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.intake-consent input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex: none;
+  accent-color: var(--pink);
+}
+
+.intake-consent a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.intake-submit {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.intake-msg {
+  min-height: 20px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.intake-msg.is-error { color: #ff8aa0; }
+.intake-msg.is-ok { color: var(--mint); }
+
+.intake-hint {
+  margin: -4px 0 0;
+  color: rgba(185, 168, 214, 0.55);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.intake-result {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 230, 197, 0.32);
+  background: rgba(46, 230, 197, 0.06);
+}
+
+.intake-result h2 {
+  margin-bottom: 8px;
+  color: var(--mint);
+}
+
+.intake-result p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.intake-code {
+  display: inline-block;
+  margin: 4px 0 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px dashed rgba(255, 209, 102, 0.5);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--gold);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.intake-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intake-footer {
+  margin-top: 18px;
+  color: rgba(185, 168, 214, 0.55);
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
+.intake-footer a { color: var(--gold); }
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.auth-alt {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.auth-alt a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ---------- 查询进度 ---------- */
+
+.track-panel {
+  padding: clamp(20px, 4vw, 32px);
+}
+
+.track-form {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.track-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 4, 16, 0.55);
+  color: var(--gold);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.track-form input:focus {
+  border-color: rgba(255, 209, 102, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.12);
+}
+
+.track-result {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(8, 4, 16, 0.35);
+}
+
+.track-game {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.track-result h2 {
+  margin-bottom: 6px;
+}
+
+.track-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--gold);
+  background: rgba(255, 209, 102, 0.07);
+}
+
+.track-status.is-new { color: var(--gold); border-color: rgba(255, 209, 102, 0.3); }
+.track-status.is-contacted { color: var(--blue); border-color: rgba(110, 168, 255, 0.35); }
+.track-status.is-converted { color: var(--mint); border-color: rgba(46, 230, 197, 0.35); }
+.track-status.is-closed { color: var(--danger); border-color: rgba(255, 92, 122, 0.35); }
+
+.track-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.track-timeline {
+  display: flex;
+  gap: 0;
+  margin: 18px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.track-step {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-top: 22px;
+  color: rgba(185, 168, 214, 0.45);
+  font-size: 11px;
+  text-align: center;
+}
+
+.track-step::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0c0716;
+}
+
+.track-step::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.track-step:last-child::after { display: none; }
+
+.track-step.is-done {
+  color: var(--gold);
+}
+
+.track-step.is-done::before {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
+}
+
+.track-step.is-current {
+  color: #fff;
+  font-weight: 800;
+}
+
+.track-step.is-current::before {
+  border-color: var(--pink-soft);
+  background: var(--pink);
+  box-shadow: 0 0 14px rgba(255, 45, 111, 0.65);
+}
+
+.track-times {
+  margin-top: 12px;
+  color: rgba(185, 168, 214, 0.55);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* ---------- 店主待认领 ---------- */
+
+.intake-admin-panel {
+  margin-bottom: 22px;
+  padding: 18px;
+}
+
+.intake-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.intake-admin-card {
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 4, 16, 0.38);
+}
+
+.intake-admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.intake-admin-head b {
+  font-size: 15px;
+}
+
+.intake-admin-head .intake-status {
+  margin-left: auto;
+}
+
+.intake-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--gold);
+  background: rgba(255, 209, 102, 0.07);
+}
+
+.intake-status.is-new { color: var(--gold); border-color: rgba(255, 209, 102, 0.3); }
+.intake-status.is-contacted { color: var(--blue); border-color: rgba(110, 168, 255, 0.35); }
+.intake-status.is-converted { color: var(--mint); border-color: rgba(46, 230, 197, 0.35); }
+.intake-status.is-closed { color: var(--danger); border-color: rgba(255, 92, 122, 0.35); }
+
+.intake-meta {
+  margin: 6px 0 0;
+  color: rgba(185, 168, 214, 0.65);
+  font-size: 11.5px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.intake-meta a { color: var(--blue); }
+
+.intake-demand {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.intake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.intake-code-line {
+  margin: 10px 0 0;
+  color: rgba(185, 168, 214, 0.5);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 760px) {
+  .intake-form .field-row,
+  .track-form {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .track-form {
+    display: flex;
+  }
+
+  .intake-form .field-row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .intake-admin-head .intake-status {
+    margin-left: 0;
+  }
+
+  .track-step {
+    font-size: 10px;
+  }
+}

@@ -7,13 +7,23 @@
   'use strict';
 
   var cfg = window.SUPABASE_CONFIG || {};
-  if (!window.supabase || !cfg.url || !cfg.anonKey) return;
+  if (!cfg.url || !cfg.anonKey) return;
 
-  var client;
-  try {
-    client = window.supabase.createClient(cfg.url, cfg.anonKey);
-  } catch (err) {
-    return;
+  var client = null;
+
+  function withClient() {
+    if (client) return Promise.resolve(client);
+    if (window.DSH_SUPABASE) {
+      return window.DSH_SUPABASE.getClient().then(function (supabaseClient) {
+        client = supabaseClient;
+        return client;
+      });
+    }
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      client = window.supabase.createClient(cfg.url, cfg.anonKey);
+      return Promise.resolve(client);
+    }
+    return Promise.reject(new Error('Supabase 尚未加载'));
   }
 
   var visitorId = '';
@@ -58,27 +68,25 @@
   }
 
   function record() {
-    try {
-      client.auth.getSession()
-        .then(function () {
-          return client.rpc('record_urges', { p_visitor: visitorId, p_count: 1 });
-        })
-        .then(
-          function (res) {
-            if (!res || res.error) {
-              if (res && res.error) console.warn('记录催更失败', res.error);
-              return;
-            }
-            var data = res.data || {};
-            if (data.should_notify) notifyMilestone();
-          },
-          function (err) {
-            console.warn('记录催更失败', err);
+    withClient().then(function (supabaseClient) {
+      return supabaseClient.auth.getSession().then(function () {
+        return supabaseClient.rpc('record_urges', { p_visitor: visitorId, p_count: 1 });
+      }).then(
+        function (res) {
+          if (!res || res.error) {
+            if (res && res.error) console.warn('记录催更失败', res.error);
+            return;
           }
-        );
-    } catch (err) {
-      /* 统计失败不影响首页动画 */
-    }
+          var data = res.data || {};
+          if (data.should_notify) notifyMilestone();
+        },
+        function (err) {
+          console.warn('记录催更失败', err);
+        }
+      );
+    }).catch(function (err) {
+      console.warn('记录催更失败', err);
+    });
   }
 
   window.addEventListener('whip:hit', record);
