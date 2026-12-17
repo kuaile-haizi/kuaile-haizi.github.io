@@ -42,7 +42,7 @@
         <span>崩坏：星穹铁道</span>
         <span>绝区零</span>
       </div>
-      <p class="intake-lead">目前只接以上 4 款游戏。不用注册、不用登录，填完会生成一个查询码。店主通过你留的微信 / QQ 联系你，确认价格、时间和账号风险后，才需要付款。联系方式只有店主能看到。</p>
+      <p class="intake-lead">目前只接以上 4 款游戏。不用注册、不用登录，填完会生成一个查询码。店主会通过你留的微信 / QQ 或邮箱联系你，确认价格、时间和账号风险后，才需要付款。联系方式只有店主能看到。</p>
 
       <form class="intake-form" id="intakeForm" novalidate>
         <div class="field-row">
@@ -68,10 +68,16 @@
             <input type="text" name="nickname" maxlength="40" placeholder="游戏里显示的名字">
           </label>
           <label class="field">
-            <span>联系方式（微信 / QQ） <span class="req">*</span></span>
-            <input type="text" name="contact" maxlength="80" placeholder="微信号或 QQ 号（只有店主能看到）" required>
+            <span>联系方式（微信 / QQ，选填）</span>
+            <input type="text" name="contact" maxlength="80" placeholder="微信号或 QQ 号（选填，只有店主能看到）">
           </label>
         </div>
+
+        <label class="field">
+          <span>邮箱（选填）</span>
+          <input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="例如 name@example.com（只有店主能看到）">
+          <small class="field-note">留邮箱可以收到进度更新和店主提醒邮件；不想留邮箱也可以只填微信 / QQ。微信 / QQ 和邮箱至少填一项。</small>
+        </label>
 
         <label class="field">
           <span>需求说明 <span class="req">*</span></span>
@@ -96,12 +102,12 @@
 
         <button class="btn btn-primary intake-submit" type="submit" id="intakeSubmit">提交需求</button>
         <p class="intake-msg" id="intakeMsg" role="status"></p>
-        <p class="intake-hint">提交后店主会主动联系你确认；不会自动扣款，也不会公开你的联系方式。</p>
+        <p class="intake-hint">提交后店主会主动联系你确认；不会自动扣款，也不会公开你的联系方式。留了邮箱的话，状态更新时会给你发邮件提醒。</p>
       </form>
 
       <div class="intake-result" id="intakeResult" hidden>
         <h2>需求已提交</h2>
-        <p>把查询码保存好。店主联系你之前，可以用它查看进度：</p>
+        <p>把查询码保存好。留了邮箱的话，进度更新会发到你的邮箱；也可以随时用查询码查看进度：</p>
         <div class="intake-code" id="intakeCode">—</div>
         <div class="intake-result-actions">
           <button class="btn btn-ghost btn-sm" type="button" id="copyIntakeCode">复制查询码</button>

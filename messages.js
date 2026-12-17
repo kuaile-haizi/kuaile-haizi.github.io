@@ -511,11 +511,13 @@
       var status = INTAKE_STATUS[item.status] || INTAKE_STATUS.new;
       var parts = [];
       if (item.nickname) parts.push('昵称：' + escapeHtml(item.nickname));
-      parts.push('联系方式：' + escapeHtml(item.contact));
+      if (item.contact) parts.push('联系方式：' + escapeHtml(item.contact));
+      parts.push(item.email ? '邮箱：' + escapeHtml(item.email) : '邮箱：未留');
       parts.push('提交：' + escapeHtml(formatTime(item.created_at)));
 
       var actions = (
-        '<button class="btn btn-ghost btn-sm" type="button" data-intake-copy="' + escapeHtml(item.contact) + '">复制联系方式</button>' +
+        (item.contact ? '<button class="btn btn-ghost btn-sm" type="button" data-intake-copy="' + escapeHtml(item.contact) + '">复制联系方式</button>' : '') +
+        (item.email ? '<button class="btn btn-blue btn-sm" type="button" data-intake-remind="' + item.id + '" title="给留的邮箱发提醒邮件">发邮件提醒</button>' : '') +
         (item.status !== 'contacted' ? '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="contacted">标记已联系</button>' : '') +
         (item.status !== 'converted' ? '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="converted">转正式单</button>' : '') +
         (item.status !== 'closed' ? '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="closed">关闭</button>' : '<button class="btn btn-ghost btn-sm" type="button" data-intake-id="' + item.id + '" data-intake-status="new">重新打开</button>') +
@@ -979,6 +981,22 @@
     }
   }
 
+  async function sendIntakeEmail(intakeId, mode) {
+    try {
+      var res = await sb.functions.invoke('notify-intake', {
+        body: {
+          intakeId: Number(intakeId),
+          mode: mode === 'status' ? 'status' : 'reminder'
+        }
+      });
+      if (res.error) throw res.error;
+      return res.data || { ok: false };
+    } catch (err) {
+      console.warn('免注册邮件提醒发送失败', err);
+      return { ok: false, error: await intakeFunctionErrorMessage(err) };
+    }
+  }
+
   async function functionErrorMessage(error) {
     var message = (error && (error.message || error.error_description)) || '重置失败';
     try {
@@ -1008,6 +1026,20 @@
     } catch (e) {}
     if (/Failed to send a request to the Edge Function|Function not found|404/i.test(message)) {
       return '提醒邮件服务还没部署，请先部署 notify-urge-milestone Edge Function。';
+    }
+    return message;
+  }
+
+  async function intakeFunctionErrorMessage(error) {
+    var message = (error && (error.message || error.error_description)) || '发送失败';
+    try {
+      if (error && error.context) {
+        var body = await error.context.clone().json();
+        if (body && body.error) message = body.error;
+      }
+    } catch (e) {}
+    if (/Failed to send a request to the Edge Function|Function not found|404/i.test(message)) {
+      return '提醒邮件服务还没部署，请先部署 notify-intake Edge Function。';
     }
     return message;
   }
@@ -1423,6 +1455,35 @@
         return;
       }
 
+      var remindBtn = event.target.closest('button[data-intake-remind]');
+      if (remindBtn) {
+        var remindId = Number(remindBtn.getAttribute('data-intake-remind'));
+        if (!remindId) return;
+        var remindItem = state.intakeRequests.find(function (row) {
+          return Number(row.id) === remindId;
+        });
+        var remindEmail = (remindItem && remindItem.email) || '留的邮箱';
+        if (!window.confirm('给 ' + remindEmail + ' 发一封提醒邮件吗？')) return;
+
+        var remindLabel = remindBtn.textContent;
+        remindBtn.disabled = true;
+        remindBtn.textContent = '发送中…';
+        try {
+          var mailRes = await sendIntakeEmail(remindId, 'reminder');
+          if (mailRes.ok) {
+            toast('提醒邮件已发送到 ' + (mailRes.to || '邮箱') + '。');
+          } else if (mailRes.skipped) {
+            toast('提醒邮件没发出去：' + (mailRes.reason || '邮箱暂时不可用。'), true);
+          } else {
+            toast('提醒邮件发送失败：' + (mailRes.error || '请稍后再试。'), true);
+          }
+        } finally {
+          remindBtn.disabled = false;
+          remindBtn.textContent = remindLabel;
+        }
+        return;
+      }
+
       var statusBtn = event.target.closest('button[data-intake-status]');
       if (statusBtn) {
         var id = Number(statusBtn.getAttribute('data-intake-id'));
@@ -1435,7 +1496,23 @@
         try {
           var res = await sb.rpc('owner_update_intake_status', { p_id: id, p_status: next });
           if (res.error) throw res.error;
-          toast('状态已更新。');
+          var target = state.intakeRequests.find(function (row) {
+            return Number(row.id) === id;
+          });
+          var targetEmail = target && target.email;
+          var shouldNotify = targetEmail && (next === 'contacted' || next === 'converted' || next === 'closed');
+          if (shouldNotify) {
+            var statusMail = await sendIntakeEmail(id, 'status');
+            if (statusMail.ok) {
+              toast('状态已更新，已发邮件提醒到 ' + (statusMail.to || '邮箱') + '。');
+            } else if (statusMail.skipped) {
+              toast('状态已更新，但没发邮件：' + (statusMail.reason || '邮箱暂时不可用。'), true);
+            } else {
+              toast('状态已更新，但提醒邮件发送失败：' + (statusMail.error || '请稍后再试。'), true);
+            }
+          } else {
+            toast('状态已更新。');
+          }
           await loadIntakeRequests(true);
         } catch (err) {
           console.error(err);
