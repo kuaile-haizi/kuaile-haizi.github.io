@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0a0612">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, follow">
-  <meta name="description" content="代肝催工事务所免注册需求表单：填写游戏、需求、预算和联系方式，提交后生成查询码，店主联系确认。">
+  <meta name="description" content="代肝催工事务所免注册委托：原神、星布谷地、崩坏：星穹铁道、绝区零。填写游戏和需求，提交后生成查询码，店主联系确认，先看报价再付款。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23ff2d6f' d='M16 28S2 18 2 9.5C2 4.8 5.8 1 10.5 1c2.6 0 4.6 1.2 5.5 2.6C16.9 2.2 18.9 1 21.5 1 26.2 1 30 4.8 30 9.5 30 18 16 28 16 28Z'/%3E%3C/svg%3E">
-  <title>免注册提交需求 · 代肝催工事务所</title>
+  <title>免注册委托 · 代肝催工事务所</title>
   <link rel="stylesheet" href="messages.css">
   <link rel="stylesheet" href="assets/intake.css">
 </head>
@@ -35,18 +35,30 @@
   <main class="page intake-page">
     <section class="panel intake-panel">
       <p class="eyebrow">PUBLIC REQUEST · 免注册</p>
-      <h1>先说说你要代肝什么</h1>
-      <p class="intake-lead">不用注册，填完会生成一个查询码。店主通过你留的微信 / QQ 联系你，确认价格、时间和账号风险后，才需要付款。联系方式只有店主能看到。</p>
+      <h1>免注册委托</h1>
+      <div class="intake-games" aria-label="目前承接的游戏">
+        <span>原神</span>
+        <span>星布谷地</span>
+        <span>崩坏：星穹铁道</span>
+        <span>绝区零</span>
+      </div>
+      <p class="intake-lead">目前只接以上 4 款游戏。不用注册、不用登录，填完会生成一个查询码。店主通过你留的微信 / QQ 联系你，确认价格、时间和账号风险后，才需要付款。联系方式只有店主能看到。</p>
 
       <form class="intake-form" id="intakeForm" novalidate>
         <div class="field-row">
           <label class="field">
-            <span>游戏名称 <span class="req">*</span></span>
-            <input type="text" name="game" maxlength="40" placeholder="王者荣耀 / 原神 / 三角洲" required>
+            <span>游戏 <span class="req">*</span></span>
+            <select name="game" required>
+              <option value="" selected disabled>请选择游戏</option>
+              <option value="原神">原神</option>
+              <option value="星布谷地">星布谷地</option>
+              <option value="崩坏：星穹铁道">崩坏：星穹铁道</option>
+              <option value="绝区零">绝区零</option>
+            </select>
           </label>
           <label class="field">
             <span>区服</span>
-            <input type="text" name="server" maxlength="40" placeholder="安卓微信区 / 官服 / 亚服">
+            <input type="text" name="server" maxlength="40" placeholder="官服 / 渠道服 / 国际服">
           </label>
         </div>
 
@@ -56,39 +68,19 @@
             <input type="text" name="nickname" maxlength="40" placeholder="游戏里显示的名字">
           </label>
           <label class="field">
-            <span>预算</span>
-            <input type="text" name="budget" maxlength="40" placeholder="例如 200 以内 / 可谈">
+            <span>联系方式（微信 / QQ） <span class="req">*</span></span>
+            <input type="text" name="contact" maxlength="80" placeholder="微信号或 QQ 号（只有店主能看到）" required>
           </label>
         </div>
-
-        <div class="field-row">
-          <label class="field">
-            <span>期望完成时间</span>
-            <input type="text" name="expected_time" maxlength="60" placeholder="今晚 / 本周内 / 不急">
-          </label>
-          <label class="field">
-            <span>联系方式类型</span>
-            <select name="contact_type">
-              <option value="wechat">微信</option>
-              <option value="qq">QQ</option>
-              <option value="other">其他</option>
-            </select>
-          </label>
-        </div>
-
-        <label class="field">
-          <span>联系方式 <span class="req">*</span></span>
-          <input type="text" name="contact" maxlength="80" placeholder="微信号 / QQ 号（只有店主能看到）" required>
-        </label>
 
         <label class="field">
           <span>需求说明 <span class="req">*</span></span>
-          <textarea name="demand" rows="5" maxlength="800" placeholder="例如：王者 30 星上 50 星，主玩打野；原神刷完这期活动；三角洲打到指定段位…" required></textarea>
+          <textarea name="demand" rows="5" maxlength="800" placeholder="例如：原神每日委托 + 清体力；星铁混沌回忆；绝区零式舆防卫战；星布谷地日常…" required></textarea>
         </label>
 
         <label class="field">
           <span>备注</span>
-          <textarea name="note" rows="2" maxlength="300" placeholder="账号情况、时间要求、能不能扫码登录等"></textarea>
+          <textarea name="note" rows="2" maxlength="300" placeholder="账号情况、登录方式、角色练度或其它说明"></textarea>
         </label>
 
         <label class="intake-consent">

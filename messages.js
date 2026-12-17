@@ -22,12 +22,6 @@
     closed: { label: '已关闭' }
   };
 
-  var CONTACT_TYPE = {
-    wechat: '微信',
-    qq: 'QQ',
-    other: '其他'
-  };
-
   var els = {
     loadingView: $('#loadingView'),
     authView: $('#authView'),
@@ -509,18 +503,15 @@
     els.intakeAdminCount.textContent = state.intakeRequests.length + ' 条';
 
     if (!state.intakeRequests.length) {
-      els.intakeAdminList.innerHTML = '<p class="empty">还没有免注册需求。首页提交后会出现在这里。</p>';
+      els.intakeAdminList.innerHTML = '<p class="empty">还没有免注册委托。首页提交后会出现在这里。</p>';
       return;
     }
 
     els.intakeAdminList.innerHTML = state.intakeRequests.map(function (item) {
       var status = INTAKE_STATUS[item.status] || INTAKE_STATUS.new;
-      var contactType = CONTACT_TYPE[item.contact_type] || '其他';
       var parts = [];
       if (item.nickname) parts.push('昵称：' + escapeHtml(item.nickname));
-      parts.push('联系方式：' + contactType + ' ' + escapeHtml(item.contact));
-      if (item.budget) parts.push('预算：' + escapeHtml(item.budget));
-      if (item.expected_time) parts.push('期望：' + escapeHtml(item.expected_time));
+      parts.push('联系方式：' + escapeHtml(item.contact));
       parts.push('提交：' + escapeHtml(formatTime(item.created_at)));
 
       var actions = (
