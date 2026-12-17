@@ -57,6 +57,12 @@
   color: var(--pink-soft);
 }
 
+.intake-form .field-note {
+  color: rgba(185, 168, 214, 0.58);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
 .intake-form input,
 .intake-form select,
 .intake-form textarea {

@@ -103,6 +103,7 @@
       p_nickname: String(data.get('nickname') || '').trim(),
       p_demand: String(data.get('demand') || '').trim(),
       p_contact: String(data.get('contact') || '').trim(),
+      p_email: String(data.get('email') || '').trim(),
       p_contact_type: 'other',
       p_note: String(data.get('note') || '').trim(),
       p_visitor_id: getVisitorId(),
@@ -117,8 +118,16 @@
       setMessage('需求说明至少写 5 个字，方便店主判断。', 'error');
       return;
     }
-    if (payload.p_contact.length < 2) {
-      setMessage('请填写微信号或 QQ 号，店主才能联系你。', 'error');
+    if (payload.p_contact.length > 0 && payload.p_contact.length < 2) {
+      setMessage('联系方式至少填 2 个字符；不填微信 / QQ 的话，请留下邮箱。', 'error');
+      return;
+    }
+    if (payload.p_contact.length === 0 && payload.p_email.length === 0) {
+      setMessage('请至少填写微信号 / QQ 号或邮箱，店主才能联系或提醒你。', 'error');
+      return;
+    }
+    if (payload.p_email.length > 0 && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(payload.p_email)) {
+      setMessage('邮箱格式不正确，请检查一下。', 'error');
       return;
     }
 
