@@ -102,10 +102,8 @@
       p_server: String(data.get('server') || '').trim(),
       p_nickname: String(data.get('nickname') || '').trim(),
       p_demand: String(data.get('demand') || '').trim(),
-      p_budget: String(data.get('budget') || '').trim(),
-      p_expected_time: String(data.get('expected_time') || '').trim(),
       p_contact: String(data.get('contact') || '').trim(),
-      p_contact_type: String(data.get('contact_type') || 'wechat').trim(),
+      p_contact_type: 'other',
       p_note: String(data.get('note') || '').trim(),
       p_visitor_id: getVisitorId(),
       p_honeypot: String(data.get('website') || '').trim()
